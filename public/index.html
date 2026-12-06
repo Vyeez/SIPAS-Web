@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#40204f">
+  <meta name="description" content="Sistem Pengaduan Fasilitas Kampus Politeknik Negeri Media Kreatif.">
+  <title>SIPAS Polimedia</title>
+  <link rel="icon" type="image/png" href="./assets/logo-polimedia.png">
+  <link rel="stylesheet" href="./assets/styles.css?v=12">
+  <link rel="stylesheet" href="./assets/about.css">
+  <script type="module">
+    const startup = document.querySelector('#app .startup');
+    import('./assets/app.js').catch(error => {
+      console.error('SIPAS gagal memuat aplikasi.',error);
+      if (startup?.isConnected) {
+        startup.textContent = 'Aplikasi SIPAS gagal dimuat. Muat ulang halaman untuk mencoba lagi.';
+      }
+    });
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#konten">Langsung ke konten</a>
+  <div id="app"><p class="startup" role="status">Memuat SIPAS…</p></div>
+  <div id="announcement" class="toast" role="status" aria-live="polite"></div>
+  <noscript><p class="startup">Aktifkan JavaScript untuk menjalankan SIPAS.</p></noscript>
+</body>
+</html>
